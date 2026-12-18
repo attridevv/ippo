@@ -1,0 +1,13 @@
+{
+  "name": "ippo",
+  "private": true,
+  "type": "module",
+  "description": "Ippo: a personal Japanese tutor and JLPT coach",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "check": "node scripts/check-data.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.8.0"
+  }
+}
