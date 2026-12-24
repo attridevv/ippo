@@ -386,7 +386,7 @@ async function settings() {
     const r = await fetch('/api/sensei', { headers: { 'x-ippo-key': s.prefs.passcode || '' } });
     const j = await r.json();
     $('#ai-status').textContent = !j.ai ? 'Not connected: the server has no ANTHROPIC_API_KEY yet. Everything else works.' : j.locked ? 'Connected, but the passcode is missing or wrong.' : j.backend === 'claude-code' ? 'Connected. Sensei runs on Claude through Claude Code (your Claude plan, no API credit).' : 'Connected. Sensei runs on Claude (API).';
-  } catch { $('#ai-status').textContent = 'Offline: Sensei needs the server. Everything else works.'; }
+  } catch { $('#ai-status').textContent = 'Web version: Sensei chat needs the Ippo server, so it only works when you run Ippo locally (npm run dev). Everything else works here.'; }
 }
 
 route();

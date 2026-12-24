@@ -91,6 +91,7 @@ export function renderSensei(main, modeArg) {
           learner: { name: s.profile.name, minutes: s.profile.minutes, stage: k.stage.title, hira: k.hira, kata: k.kata, vocab: k.vocab.slice(-80), vocabCount: k.vocab.length, kanji: k.kanji, grammar: k.grammar, weak: k.weak },
         }),
       });
+      if (res.status === 404 || (res.headers.get('content-type') || '').includes('text/html')) throw new Error('Sensei needs the Ippo server, and this web version has none. Run Ippo locally (npm run dev) to chat. Everything else works here.');
       if (!res.ok || !res.body) throw new Error((await res.text().catch(() => '')) || `HTTP ${res.status}`);
       const reader = res.body.getReader();
       const dec = new TextDecoder();
